@@ -2,24 +2,105 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* 经典主题变量 */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --background-color: #f0f0f0;
+    --text-color: #333;
+    --game-board-bg: #fff;
+    --game-board-shadow: rgba(0, 0, 0, 0.1);
+    --info-panel-bg: #f5f5f5;
+    --border-color: #333;
+    --next-piece-border: #ddd;
+    --game-over-bg: rgba(0, 0, 0, 0.7);
+    --game-over-content-bg: #fff;
+    --score-color: #e74c3c;
+    --button-disabled: #bdc3c7;
+    --canvas-bg: #000;
+    --block-border: #fff;
+}
+
+/* 暗黑主题变量 */
+[data-theme="dark"] {
+    --primary-color: #2980b9;
+    --secondary-color: #3498db;
+    --background-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --game-board-bg: #2c2c2c;
+    --game-board-shadow: rgba(255, 255, 255, 0.1);
+    --info-panel-bg: #3a3a3a;
+    --border-color: #f0f0f0;
+    --next-piece-border: #555;
+    --game-over-bg: rgba(0, 0, 0, 0.9);
+    --game-over-content-bg: #3a3a3a;
+    --score-color: #ff6b6b;
+    --button-disabled: #555;
+    --canvas-bg: #000;
+    --block-border: #333;
+}
+
+/* 彩色主题变量 */
+[data-theme="colorful"] {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --background-color: #f7fff7;
+    --text-color: #222;
+    --game-board-bg: #fff;
+    --game-board-shadow: rgba(0, 0, 0, 0.1);
+    --info-panel-bg: #f0fff0;
+    --border-color: #4ecdc4;
+    --next-piece-border: #4ecdc4;
+    --game-over-bg: rgba(78, 205, 196, 0.7);
+    --game-over-content-bg: #fff;
+    --score-color: #ff6b6b;
+    --button-disabled: #ccc;
+    --canvas-bg: #e0f7fa;
+    --block-border: #fff;
 }
 
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #f0f0f0;
+    background-color: var(--background-color);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    color: #333;
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .game-container {
     text-align: center;
+    position: relative;
+}
+
+.theme-switch {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.theme-switch button {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.theme-switch button:hover {
+    background-color: var(--secondary-color);
 }
 
 h1 {
-    color: #333;
+    color: var(--text-color);
     margin-bottom: 20px;
     font-size: 2.5rem;
 }
@@ -27,15 +108,15 @@ h1 {
 .game-board {
     display: flex;
     gap: 30px;
-    background-color: #fff;
+    background-color: var(--game-board-bg);
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px var(--game-board-shadow);
 }
 
 #tetris {
-    border: 2px solid #333;
-    background-color: #000;
+    border: 2px solid var(--border-color);
+    background-color: var(--canvas-bg);
 }
 
 .game-info {
@@ -46,7 +127,7 @@ h1 {
 }
 
 .next-piece {
-    background-color: #f5f5f5;
+    background-color: var(--info-panel-bg);
     padding: 15px;
     border-radius: 5px;
 }
@@ -54,15 +135,16 @@ h1 {
 .next-piece h3 {
     margin-bottom: 10px;
     font-size: 1.2rem;
+    color: var(--text-color);
 }
 
 #nextPiece {
-    border: 1px solid #ddd;
-    background-color: #000;
+    border: 1px solid var(--next-piece-border);
+    background-color: var(--canvas-bg);
 }
 
 .stats {
-    background-color: #f5f5f5;
+    background-color: var(--info-panel-bg);
     padding: 15px;
     border-radius: 5px;
     text-align: left;
@@ -71,11 +153,12 @@ h1 {
 .stats div {
     margin-bottom: 10px;
     font-size: 1.1rem;
+    color: var(--text-color);
 }
 
 .stats span {
     font-weight: bold;
-    color: #e74c3c;
+    color: var(--score-color);
 }
 
 .controls {
@@ -86,7 +169,7 @@ h1 {
 
 button {
     padding: 10px 15px;
-    background-color: #3498db;
+    background-color: var(--primary-color);
     color: white;
     border: none;
     border-radius: 5px;
@@ -96,16 +179,16 @@ button {
 }
 
 button:hover:not(:disabled) {
-    background-color: #2980b9;
+    background-color: var(--secondary-color);
 }
 
 button:disabled {
-    background-color: #bdc3c7;
+    background-color: var(--button-disabled);
     cursor: not-allowed;
 }
 
 .instructions {
-    background-color: #f5f5f5;
+    background-color: var(--info-panel-bg);
     padding: 15px;
     border-radius: 5px;
     text-align: left;
@@ -114,11 +197,13 @@ button:disabled {
 .instructions h4 {
     margin-bottom: 10px;
     font-size: 1.1rem;
+    color: var(--text-color);
 }
 
 .instructions p {
     margin-bottom: 5px;
     font-size: 0.9rem;
+    color: var(--text-color);
 }
 
 .game-over {
@@ -127,15 +212,16 @@ button:disabled {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: var(--game-over-bg);
     display: none;
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    transition: background-color 0.3s;
 }
 
 .game-over-content {
-    background-color: white;
+    background-color: var(--game-over-content-bg);
     padding: 30px;
     border-radius: 10px;
     text-align: center;
@@ -143,7 +229,7 @@ button:disabled {
 }
 
 .game-over-content h2 {
-    color: #e74c3c;
+    color: var(--score-color);
     margin-bottom: 20px;
     font-size: 2rem;
 }
@@ -151,11 +237,12 @@ button:disabled {
 .game-over-content p {
     font-size: 1.2rem;
     margin-bottom: 20px;
+    color: var(--text-color);
 }
 
 .game-over-content span {
     font-weight: bold;
-    color: #e74c3c;
+    color: var(--score-color);
 }
 
 #playAgainBtn {
