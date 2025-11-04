@@ -18,6 +18,7 @@ const resetBtn = document.getElementById('resetBtn');
 const gameOverElement = document.getElementById('gameOver');
 const finalScoreElement = document.getElementById('finalScore');
 const playAgainBtn = document.getElementById('playAgainBtn');
+const themeBtn = document.getElementById('themeBtn');
 
 // 设置画布尺寸
 canvas.width = COLS * BLOCK_SIZE;
@@ -80,6 +81,11 @@ let dropCounter = 0;
 let lastTime = 0;
 let gameRunning = false;
 let paused = false;
+
+// 主题相关变量
+const themes = ['classic', 'dark', 'colorful'];
+const themeNames = ['经典', '暗黑', '彩色'];
+let currentThemeIndex = 0;
 
 // 当前方块和下一个方块
 let currentPiece = null;
@@ -483,6 +489,40 @@ function handleKeyPress(event) {
     }
 }
 
+// 切换主题
+function toggleTheme() {
+    // 循环切换主题
+    currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+    const currentTheme = themes[currentThemeIndex];
+    
+    // 更新文档的data-theme属性
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    
+    // 更新按钮文本
+    themeBtn.textContent = `主题: ${themeNames[currentThemeIndex]}`;
+    
+    // 保存到localStorage
+    localStorage.setItem('tetrisTheme', currentTheme);
+    
+    // 重新渲染游戏画面以应用新主题
+    if (currentPiece) {
+        drawBoard();
+    }
+    drawNextPiece();
+}
+
+// 加载保存的主题
+function loadSavedTheme() {
+    const savedTheme = localStorage.getItem('tetrisTheme');
+    if (savedTheme && themes.includes(savedTheme)) {
+        currentThemeIndex = themes.indexOf(savedTheme);
+    }
+    
+    const currentTheme = themes[currentThemeIndex];
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeBtn.textContent = `主题: ${themeNames[currentThemeIndex]}`;
+}
+
 // 初始化事件监听
 function initEventListeners() {
     document.addEventListener('keydown', handleKeyPress);
@@ -490,6 +530,7 @@ function initEventListeners() {
     pauseBtn.addEventListener('click', togglePause);
     resetBtn.addEventListener('click', resetGame);
     playAgainBtn.addEventListener('click', startGame);
+    themeBtn.addEventListener('click', toggleTheme);
 }
 
 // 游戏初始化
@@ -499,6 +540,7 @@ function init() {
     drawBoard();
     drawNextPiece();
     updateButtonStates();
+    loadSavedTheme();
 }
 
 // 启动游戏
