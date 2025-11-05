@@ -14,31 +14,78 @@
             <canvas id="tetris"></canvas>
             
             <div class="game-info">
-                <div class="next-piece">
-                    <h3>下一个</h3>
-                    <canvas id="nextPiece"></canvas>
-                </div>
-                
-                <div class="stats">
-                    <div class="score">得分: <span id="score">0</span></div>
-                    <div class="level">等级: <span id="level">1</span></div>
-                    <div class="lines">消除行数: <span id="lines">0</span></div>
-                </div>
-                
-                <div class="controls">
-                    <button id="startBtn">开始游戏</button>
-                    <button id="pauseBtn" disabled>暂停</button>
-                    <button id="resetBtn" disabled>重置</button>
-                </div>
-                
-                <div class="instructions">
-                    <h4>操作说明:</h4>
-                    <p>← → : 左右移动</p>
-                    <p>↑ : 旋转</p>
-                    <p>↓ : 加速下落</p>
-                    <p>空格 : 直接落下</p>
+            <div class="next-piece">
+                <h3>下一个</h3>
+                <canvas id="nextPiece"></canvas>
+            </div>
+            
+            <div class="stats">
+                <div class="score">得分: <span id="score">0</span></div>
+                <div class="level">等级: <span id="level">1</span></div>
+                <div class="lines">消除行数: <span id="lines">0</span></div>
+            </div>
+            
+            <div class="controls">
+                <button id="startBtn">开始游戏</button>
+                <button id="pauseBtn" disabled>暂停</button>
+                <button id="resetBtn" disabled>重置</button>
+            </div>
+            
+            <div class="instructions">
+                <h4>操作说明:</h4>
+                <p>← → : 左右移动</p>
+                <p>↑ : 旋转</p>
+                <p>↓ : 加速下落</p>
+                <p>空格 : 直接落下</p>
+            </div>
+        </div>
+        
+        <!-- 监控面板 -->
+        <div class="monitor-panel">
+            <h3>实时监控</h3>
+            <div class="filter-container">
+                <label for="eventFilter">事件类型:</label>
+                <select id="eventFilter">
+                    <option value="all">全部</option>
+                    <option value="左移">左移</option>
+                    <option value="右移">右移</option>
+                    <option value="旋转">旋转</option>
+                    <option value="加速下落">加速下落</option>
+                    <option value="硬下落">硬下落</option>
+                    <option value="消除行">消除行</option>
+                    <option value="升级">升级</option>
+                </select>
+            </div>
+            <div class="event-list-container">
+                <div class="event-list" id="eventList">
+                    <!-- 事件列表将动态生成 -->
                 </div>
             </div>
+        </div>
+        
+        <!-- 回放控制 -->
+        <div class="replay-control">
+            <h3>回放控制</h3>
+            <div class="record-selector">
+                <label for="recordSelect">选择记录:</label>
+                <select id="recordSelect">
+                    <!-- 记录列表将动态生成 -->
+                </select>
+            </div>
+            <div class="replay-buttons">
+                <button id="playBtn" disabled>播放</button>
+                <button id="pauseReplayBtn" disabled>暂停</button>
+                <button id="stopReplayBtn" disabled>停止</button>
+            </div>
+            <div class="speed-control">
+                <label for="speedSlider">速度:</label>
+                <input type="range" id="speedSlider" min="0.5" max="3" step="0.5" value="1">
+                <span id="speedValue">1x</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar">0%</div>
+            </div>
+        </div>
         </div>
     </div>
     

@@ -14,6 +14,258 @@ body {
     color: #333;
 }
 
+/* 监控面板样式 */
+.monitor-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.monitor-panel h3 {
+    margin-top: 0;
+    color: #00ffff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.filter-container {
+    margin-bottom: 15px;
+}
+
+.filter-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.filter-container select {
+    width: 100%;
+    padding: 8px;
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 4px;
+}
+
+/* 事件列表 - 虚拟滚动 */
+.event-list-container {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.event-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 虚拟滚动 */
+.virtual-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.visible-container {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    position: relative;
+}
+
+.content-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.event-item {
+    background-color: #333;
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-left: 3px solid #555;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.event-item:hover {
+    background-color: #444;
+    transform: translateX(-5px);
+}
+
+.event-item.left-move {
+    border-left-color: #00ffff;
+}
+
+.event-item.right-move {
+    border-left-color: #ffff00;
+}
+
+.event-item.rotate {
+    border-left-color: #ff00ff;
+}
+
+.event-item.soft-drop {
+    border-left-color: #00ff00;
+}
+
+.event-item.hard-drop {
+    border-left-color: #ff0000;
+}
+
+.event-item.line-clear {
+    border-left-color: #ff8800;
+}
+
+.event-item.level-up {
+    border-left-color: #8800ff;
+}
+
+.event-time {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 2px;
+}
+
+.event-type {
+    font-weight: bold;
+    margin-bottom: 2px;
+    color: #fff;
+}
+
+.event-data {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* 回放控制样式 */
+.replay-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.replay-control h3 {
+    margin-top: 0;
+    color: #00ffff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.record-selector {
+    margin-bottom: 15px;
+}
+
+.record-selector label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.record-selector select {
+    width: 100%;
+    padding: 8px;
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 4px;
+}
+
+.replay-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.replay-buttons button {
+    flex: 1;
+    padding: 8px;
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.replay-buttons button:hover:not(:disabled) {
+    background-color: #555;
+}
+
+.replay-buttons button:disabled {
+    background-color: #222;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.speed-control label {
+    font-weight: bold;
+    color: #fff;
+}
+
+.speed-control input[type="range"] {
+    flex: 1;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: #00ffff;
+    text-align: center;
+    line-height: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: width 0.3s ease;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .monitor-panel,
+    .replay-control {
+        position: static;
+        width: 100%;
+        margin: 10px auto;
+        max-width: 400px;
+    }
+    
+    .game-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
 .game-container {
     text-align: center;
 }
